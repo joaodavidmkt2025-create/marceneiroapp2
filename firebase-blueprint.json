@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing basic info.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "number", "description": "Timestamp" },
+        "updatedAt": { "type": "number", "description": "Timestamp" }
+      },
+      "required": ["fullName", "email", "createdAt"]
+    },
+    "Workshop": {
+      "title": "Workshop",
+      "description": "Main workshop configuration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "responsibleName": { "type": "string" },
+        "document": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pix": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "defaultDeliveryTime": { "type": "string" },
+        "defaultWarranty": { "type": "string" },
+        "defaultTerms": { "type": "string" },
+        "commercialNotes": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "CalculationSettings": {
+      "title": "CalculationSettings",
+      "description": "Default calculation settings.",
+      "type": "object",
+      "properties": {
+        "profitMargin": { "type": "number" },
+        "materialLossPercentage": { "type": "number" },
+        "taxPercentage": { "type": "number" },
+        "commissionPercentage": { "type": "number" },
+        "defaultLaborCost": { "type": "number" },
+        "administrativeCost": { "type": "number" },
+        "maxDiscountPercentage": { "type": "number" },
+        "minimumQuoteValue": { "type": "number" },
+        "roundingType": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      }
+    },
+    "Client": {
+      "title": "Client",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "document": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "Material": {
+      "title": "Material",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "unitCost": { "type": "number" },
+        "supplier": { "type": "string" },
+        "sku": { "type": "string" },
+        "color": { "type": "string" },
+        "thickness": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "InstallationCost": {
+      "title": "InstallationCost",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "InstallmentRate": {
+      "title": "InstallmentRate",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "installments": { "type": "number" },
+        "percentageRate": { "type": "number" },
+        "fixedRate": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "QuoteItem": {
+      "title": "QuoteItem",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "itemType": { "type": "string" },
+        "materialId": { "type": "string" },
+        "name": { "type": "string" },
+        "environment": { "type": "string" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "depth": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "unitValue": { "type": "number" },
+        "lossPercentage": { "type": "number" },
+        "area": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "QuoteAdditionalCost": {
+      "title": "QuoteAdditionalCost",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitValue": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "Quote": {
+      "title": "Quote",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "number" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "date": { "type": "number" },
+        "validUntil": { "type": "number" },
+        "projectName": { "type": "string" },
+        "environment": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "subtotalItems": { "type": "number" },
+        "additionalCostsTotal": { "type": "number" },
+        "costTotal": { "type": "number" },
+        "materialLossValue": { "type": "number" },
+        "taxValue": { "type": "number" },
+        "commissionValue": { "type": "number" },
+        "profitMarginPercentage": { "type": "number" },
+        "profitMarginValue": { "type": "number" },
+        "discountValue": { "type": "number" },
+        "paymentFeeValue": { "type": "number" },
+        "finalValue": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "installments": { "type": "number" },
+        "installmentValue": { "type": "number" },
+        "deliveryTime": { "type": "string" },
+        "warranty": { "type": "string" },
+        "notes": { "type": "string" },
+        "terms": { "type": "string" },
+        "items": { "type": "array", "items": { "$ref": "#/entities/QuoteItem" } },
+        "additionalCosts": { "type": "array", "items": { "$ref": "#/entities/QuoteAdditionalCost" } },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["quoteNumber", "clientId", "createdAt"]
+    },
+    "Negotiation": {
+      "title": "Negotiation",
+      "type": "object",
+      "properties": {
+        "quoteId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "status": { "type": "string" },
+        "initialValue": { "type": "number" },
+        "requestedDiscount": { "type": "number" },
+        "negotiatedValue": { "type": "number" },
+        "proposedPaymentMethod": { "type": "string" },
+        "nextContactDate": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["quoteId"]
+    },
+    "Interaction": {
+      "title": "Interaction",
+      "type": "object",
+      "properties": {
+        "interactionDate": { "type": "number" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile data."
+    },
+    "users/{uid}/workshop/main": {
+      "schema": { "$ref": "#/entities/Workshop" },
+      "description": "User's main workshop data."
+    },
+    "users/{uid}/settings/calculation": {
+      "schema": { "$ref": "#/entities/CalculationSettings" },
+      "description": "Calculation defaults."
+    },
+    "users/{uid}/clients/{docId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Clients of the workshop."
+    },
+    "users/{uid}/materials/{docId}": {
+      "schema": { "$ref": "#/entities/Material" },
+      "description": "Materials for quotes."
+    },
+    "users/{uid}/installationCosts/{docId}": {
+      "schema": { "$ref": "#/entities/InstallationCost" },
+      "description": "Installation costs configs."
+    },
+    "users/{uid}/installmentRates/{docId}": {
+      "schema": { "$ref": "#/entities/InstallmentRate" },
+      "description": "Installment rates configs."
+    },
+    "users/{uid}/quotes/{docId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Quotes for clients."
+    },
+    "users/{uid}/negotiations/{docId}": {
+      "schema": { "$ref": "#/entities/Negotiation" },
+      "description": "Negotiations linked to quotes."
+    },
+    "users/{uid}/negotiations/{docId}/interactions/{interactionId}": {
+      "schema": { "$ref": "#/entities/Interaction" },
+      "description": "Interactions within a negotiation."
+    }
+  }
+}
